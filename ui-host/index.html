@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة إدارة طابور الطباعة</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9V2h12v7"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8" rx="1"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 id="shopTitle">مكتب الطباعة السريع</h1>
+          <div class="status-line">
+            <span class="status-dot" id="serverDot"></span>
+            <span id="serverStatusText">جاري تشغيل الخادم...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="openQrDrawerBtn" class="btn btn-gradient">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <path d="M14 14h3v3h-3zM20 14h1v3h-1zM14 20h7"/>
+          </svg>
+          <span>رمز QR</span>
+        </button>
+
+        <button id="openSettingsDrawerBtn" class="btn btn-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>الإعدادات</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+      <!-- بطاقات الإحصائيات -->
+      <section class="stats-grid">
+        <div class="stat-card stat-pending">
+          <div class="stat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">بالانتظار</span>
+            <strong id="statPending">0</strong>
+          </div>
+        </div>
+
+        <div class="stat-card stat-printing">
+          <div class="stat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9V2h12v7"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8" rx="1"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">قيد الطباعة</span>
+            <strong id="statPrinting">0</strong>
+          </div>
+        </div>
+
+        <div class="stat-card stat-done">
+          <div class="stat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">مكتملة</span>
+            <strong id="statDone">0</strong>
+          </div>
+        </div>
+
+        <div class="stat-card stat-students">
+          <div class="stat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">عدد الطلاب</span>
+            <strong id="statStudents">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- شريط التبويبات والبحث -->
+      <div class="toolbar">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="queue">
+            <span>طابور الطباعة</span>
+            <span class="tab-count" id="tabQueueCount">0</span>
+          </button>
+          <button class="tab-btn" data-tab="students">
+            <span>خريطة الطلاب</span>
+            <span class="tab-count" id="tabStudentsCount">0</span>
+          </button>
+          <button class="tab-btn" data-tab="completed">
+            <span>المكتملة</span>
+            <span class="tab-count" id="tabCompletedCount">0</span>
+          </button>
+        </div>
+
+        <div class="toolbar-actions">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input id="searchInput" type="search" placeholder="بحث باسم الطالب، الرمز، أو الملف..." />
+          </div>
+          <button id="clearCompletedBtn" class="btn btn-outline btn-sm hidden">مسح المكتملة</button>
+        </div>
+      </div>
+
+      <!-- محتوى التبويبات -->
+      <section id="viewQueue" class="content-view"></section>
+      <section id="viewStudents" class="content-view hidden"></section>
+      <section id="viewCompleted" class="content-view hidden"></section>
+    </main>
+  </div>
+
+  <!-- لوحة جانبية منزلقة (مخفية افتراضياً) لرمز QR والإعدادات -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="settingsDrawer" class="drawer hidden" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-tabs">
+        <button class="drawer-tab active" data-drawer-tab="qr">رمز QR والشبكة</button>
+        <button class="drawer-tab" data-drawer-tab="settings">الإعدادات والمجلد</button>
+      </div>
+      <button id="closeDrawerBtn" class="btn-icon" title="إغلاق">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- قسم QR والشبكة -->
+      <div id="drawerQrSection" class="drawer-section">
+        <div class="qr-card">
+          <div class="qr-box">
+            <img id="qrImage" alt="رمز QR للاتصال" />
+            <div id="qrPlaceholder" class="qr-placeholder">جاري توليد الرمز...</div>
+          </div>
+          <div class="qr-shop-preview" id="qrShopNamePreview">مكتب الطباعة السريع</div>
+          <div class="url-row">
+            <code id="serverUrl" dir="ltr">-</code>
+            <button id="copyUrlBtn" class="btn btn-outline btn-xs" title="نسخ الرابط">نسخ</button>
+            <button id="refreshNetBtn" class="btn-icon-sm" title="تحديث IP و QR">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"/>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+              </svg>
+            </button>
+          </div>
+          <button id="printQrBtn" class="btn btn-gradient full-width">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9V2h12v7"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8" rx="1"/>
+            </svg>
+            <span>طباعة رمز QR على صفحة كاملة (A4)</span>
+          </button>
+        </div>
+
+        <div id="networkError" class="alert-error hidden"></div>
+
+        <div class="panel">
+          <label class="field-label" for="ipSelect">بطاقة الشبكة / نقطة الاتصال (Hotspot):</label>
+          <select id="ipSelect" class="input-field"></select>
+          <p class="hint">يتحدث رمز QR تلقائياً كل 4 ثوانٍ عند تشغيل نقطة الاتصال أو تغيّر عنوان IP.</p>
+        </div>
+      </div>
+
+      <!-- قسم الإعدادات والتخزين -->
+      <div id="drawerSettingsSection" class="drawer-section hidden">
+        <div class="panel">
+          <h3 class="panel-title">مجلد حفظ الملفات والفهرس (queue.json)</h3>
+          <div class="path-box" id="baseDirPath" dir="ltr" title="">-</div>
+          <div class="btn-row">
+            <button id="chooseDirBtn" class="btn btn-gradient btn-sm">تغيير المجلد</button>
+            <button id="openDirBtn" class="btn btn-outline btn-sm">فتح المجلد</button>
+            <button id="syncStoreBtn" class="btn btn-outline btn-sm">مزامنة الفهرس</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">إعدادات المكتب والخادم</h3>
+          <form id="settingsForm" class="settings-form">
+            <div class="form-row">
+              <label for="shopNameInput">اسم المكتبة (يظهر في واجهة الطالب وصفحة طباعة QR)</label>
+              <input id="shopNameInput" class="input-field" type="text" maxlength="80" />
+            </div>
+            <div class="form-grid-3">
+              <div class="form-row">
+                <label for="portInput">المنفذ</label>
+                <input id="portInput" class="input-field" type="number" min="1024" max="65535" />
+              </div>
+              <div class="form-row">
+                <label for="maxSizeInput">الحد (MB)</label>
+                <input id="maxSizeInput" class="input-field" type="number" min="1" max="500" />
+              </div>
+              <div class="form-row">
+                <label for="avgMinInput">دقائق/طلب</label>
+                <input id="avgMinInput" class="input-field" type="number" min="1" max="60" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-dark full-width">حفظ الإعدادات</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

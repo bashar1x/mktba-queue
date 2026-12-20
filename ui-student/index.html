@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>إرسال ملفات الطباعة</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- الرأس -->
+    <header class="header">
+      <div class="header-brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9V2h12v7"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8" rx="1"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="shopName">مكتب الطباعة السريع</h1>
+          <p class="subtitle">ارفع ملفك وتابع دورك بسهولة</p>
+        </div>
+      </div>
+
+      <div class="student-badge" title="رمزك المحفوظ في هذا المتصفح">
+        <span class="badge-caption">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          رمزك
+        </span>
+        <strong id="studentShortCode">------</strong>
+      </div>
+    </header>
+
+    <!-- شريط الخطوات الثلاث -->
+    <nav class="stepper-nav" aria-label="خطوات الطباعة">
+      <button type="button" class="step-pill active" data-step="1">
+        <span class="step-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </span>
+        <span class="step-label">1. الملفات</span>
+      </button>
+
+      <button type="button" class="step-pill" data-step="2" id="stepNav2" disabled>
+        <span class="step-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"/>
+            <line x1="4" y1="10" x2="4" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12" y2="3"/>
+            <line x1="20" y1="21" x2="20" y2="16"/>
+            <line x1="20" y1="12" x2="20" y2="3"/>
+            <line x1="1" y1="14" x2="7" y2="14"/>
+            <line x1="9" y1="8" x2="15" y2="8"/>
+            <line x1="17" y1="16" x2="23" y2="16"/>
+          </svg>
+        </span>
+        <span class="step-label">2. الخيارات</span>
+      </button>
+
+      <button type="button" class="step-pill" data-step="3" id="stepNav3">
+        <span class="step-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </span>
+        <span class="step-label">3. حالتي</span>
+        <span class="step-badge hidden" id="activeJobsBadge">0</span>
+      </button>
+    </nav>
+
+    <!-- الخطوة 1: اختيار الملفات -->
+    <section id="step1Section" class="step-section">
+      <div id="activeOrderBanner" class="active-banner hidden">
+        <div class="active-banner-left">
+          <div class="banner-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="active-banner-text">
+            <strong id="activeBannerTitle">لديك طلبات نشطة في الطابور</strong>
+            <span id="activeBannerSub">اضغط لمتابعة دورك والوقت المتبقي</span>
+          </div>
+        </div>
+        <button type="button" id="goToStep3FromBanner" class="btn-banner">متابعة</button>
+      </div>
+
+      <div class="card">
+        <label class="dropzone" for="fileInput" id="dropzone">
+          <input id="fileInput" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.rtf" />
+          <div class="dropzone-art" aria-hidden="true">
+            <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+              <rect x="8" y="8" width="48" height="48" rx="16" fill="#DBEAFE"/>
+              <path d="M22 18h14l10 10v18a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+              <path d="M36 18v10h10" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M32 42V30m0 0l-5 5m5-5l5 5" stroke="#4F46E5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="dropzone-text">اضغط هنا لاختيار ملفاتك</div>
+          <div class="dropzone-chips">
+            <span>PDF</span>
+            <span>صور</span>
+            <span>Word / PowerPoint</span>
+          </div>
+          <div class="dropzone-hint" id="maxSizeHint">الحد الأقصى لكل ملف: 100 ميجابايت</div>
+        </label>
+
+        <ul id="selectedFilesList" class="selected-list hidden"></ul>
+
+        <div class="name-input-box">
+          <span class="input-prefix-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </span>
+          <input id="studentName" type="text" maxlength="60" placeholder="اسمك (اختياري — لتسهيل الاستلام)" autocomplete="name" />
+        </div>
+
+        <div id="step1Alert" class="alert hidden"></div>
+
+        <button type="button" id="toStep2Btn" class="btn-primary full-width" disabled>
+          <span>التالي: مراجعة الإعدادات</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- الخطوة 2: مراجعة وتحديد إعدادات الطباعة -->
+    <section id="step2Section" class="step-section hidden">
+      <div class="section-intro">
+        <div>
+          <h2>مراجعة وإرسال الطلب</h2>
+          <p>تُطبع ملفاتك تلقائياً بالإعدادات الافتراضية أدناه.</p>
+        </div>
+        <button style="display: none;" type="button" id="backToStep1Btn" class="btn-outline btn-sm">تعديل الملفات</button>
+      </div>
+
+      <!-- العرض الافتراضي البسيط -->
+      <div id="defaultSummaryView" class="card summary-card">
+        <div class="summary-head">
+          <div class="summary-title">
+            <span class="summary-check-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </span>
+            <span id="summaryHeadingText">الإعدادات الافتراضية لجميع الملفات</span>
+          </div>
+          <span class="summary-count" id="summaryFilesCount">0 ملف</span>
+        </div>
+
+        <div class="defaults-grid" id="defaultsGrid">
+          <div class="default-chip">
+            <div class="chip-icon blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+            </div>
+            <div>
+              <span class="default-chip-label">عدد النسخ</span>
+              <strong>نسخة واحدة</strong>
+            </div>
+          </div>
+
+          <div class="default-chip">
+            <div class="chip-icon pink">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="13.5" cy="6.5" r="2.5"/>
+                <circle cx="17.5" cy="10.5" r="2.5"/>
+                <circle cx="8.5" cy="7.5" r="2.5"/>
+                <circle cx="6.5" cy="12.5" r="2.5"/>
+                <path d="M12 22c4.97 0 9-3.58 9-8 0-1.1-.9-2-2-2h-1.5a1.5 1.5 0 0 1-1.5-1.5V9"/>
+              </svg>
+            </div>
+            <div>
+              <span class="default-chip-label">نوع الطباعة</span>
+              <strong>ملون</strong>
+            </div>
+          </div>
+
+          <div class="default-chip">
+            <div class="chip-icon indigo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="default-chip-label">الأوجه</span>
+              <strong>على الوجهين</strong>
+            </div>
+          </div>
+
+          <div class="default-chip">
+            <div class="chip-icon emerald">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+            </div>
+            <div>
+              <span class="default-chip-label">مقاس الورق</span>
+              <strong>A4</strong>
+            </div>
+          </div>
+        </div>
+
+        <ul id="summaryFilesList" class="summary-files-list"></ul>
+
+        <button type="button" id="toggleEditSettingsBtn" class="btn-edit-settings">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"/>
+            <line x1="4" y1="10" x2="4" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12" y2="3"/>
+            <line x1="20" y1="21" x2="20" y2="16"/>
+            <line x1="20" y1="12" x2="20" y2="3"/>
+            <line x1="1" y1="14" x2="7" y2="14"/>
+            <line x1="9" y1="8" x2="15" y2="8"/>
+            <line x1="17" y1="16" x2="23" y2="16"/>
+          </svg>
+          <span>تعديل إعدادات الطباعة</span>
+        </button>
+      </div>
+
+      <!-- عرض التعديل التفصيلي لكل ملف -->
+      <div id="customEditorWrap" class="custom-editor-wrap hidden">
+        <div class="editor-bar">
+          <span>تخصيص إعدادات كل ملف على حدة</span>
+          <button type="button" id="collapseEditorBtn" class="btn-outline btn-xs">إخفاء التفاصيل</button>
+        </div>
+        <div id="perFileSettingsList" class="file-settings-list"></div>
+      </div>
+
+      <div id="progressWrap" class="card progress-wrap hidden">
+        <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+        <span id="progressText" class="progress-text">جاري الرفع 0%</span>
+      </div>
+
+      <div id="step2Alert" class="alert hidden"></div>
+
+      <div class="step2-footer">
+        <button type="button" id="backStepBtn" class="btn-outline">رجوع</button>
+        <button type="button" id="submitBtn" class="btn-primary flex-1">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          <span id="submitBtnText">إرسال للطباعة</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- الخطوة 3: مراقبة حالة الطباعة -->
+    <section id="step3Section" class="step-section hidden">
+      <div id="queueHero" class="hero-card idle">
+        <div class="hero-top-row">
+          <div id="heroIllustration" class="hero-illustration" aria-hidden="true"></div>
+          <div class="hero-main">
+            <span id="heroLabel" class="hero-label">حالة طلباتك الآن</span>
+            <strong id="heroTitle" class="hero-title">لا توجد طلبات نشطة</strong>
+            <p id="heroSub" class="hero-sub">ارفع ملفاتك من الخطوة الأولى ليتم إدراجها فوراً في الطابور.</p>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-pill">
+            <span>ترتيبك في الدور</span>
+            <strong id="heroPosition">-</strong>
+          </div>
+          <div class="hero-pill">
+            <span>الوقت المتوقع</span>
+            <strong id="heroEta">-</strong>
+          </div>
+        </div>
+      </div>
+
+      <div id="step3Alert" class="alert hidden"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            <span>متابعة ملفاتي</span>
+          </h2>
+          <button id="refreshBtn" type="button" class="btn-outline btn-xs">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"/>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+            </svg>
+            <span>تحديث</span>
+          </button>
+        </div>
+        <div id="jobsList" class="jobs-list">
+          <div class="empty-jobs">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+            <span>لم تقم برفع أي ملفات بعد.</span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="newUploadBtn" class="btn-primary full-width">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        <span>إرسال ملفات جديدة للطباعة</span>
+      </button>
+    </section>
+
+    <footer class="footer">
+      <span class="conn-dot" id="connDot"></span>
+      <span id="connStatus">متصل محلياً بالشبكة</span>
+      <span>•</span>
+      <span id="shopQueueCount">0 طلبات نشطة</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
